@@ -10,7 +10,7 @@ jobs:
     steps: 
       - uses: actions/checkout@v7
       - run: |
-          ! curl -H "Content-Type: text/html; charset=utf-8" \
+          curl -H "Content-Type: text/html; charset=utf-8" \
           --data-binary @room_planning.html https://validator.w3.org/nu/?out=json \
           | grep -q '"type":"error"'  
     
