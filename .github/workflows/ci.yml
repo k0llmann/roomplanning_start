@@ -8,7 +8,12 @@ jobs:
   test_html: 
     runs-on: ubuntu-latest
     steps: 
-      - run: echo "A"
+      - uses: actions/checkout@v7
+      - run: |
+          ! curl -H "Content-Type: text/html; charset=utf-8" \
+          --data-binary @room_planning.html https://validator.w3.org/nu/?out=json \
+          | grep -q '"type":"error"'  
+    
   
     
   test_js: 
