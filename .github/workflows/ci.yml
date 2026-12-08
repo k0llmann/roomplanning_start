@@ -12,14 +12,19 @@ jobs:
       - run: |
           curl -H "Content-Type: text/html; charset=utf-8" \
           --data-binary @room_planning.html https://validator.w3.org/nu/?out=json \
-          | grep -q '"type":"error"'  
+          | (! grep -q '"errors"')
     
   
     
   test_js: 
     runs-on: ubuntu-latest
     steps: 
-      - run: echo "A"
+      - uses: actions/checkout@v7
+      - name: Check JavaScript syntax with minifier
+        run: |
+          curl -s -X POST --data-urlencode 'input@script.js' \
+            https://www.toptal.com/developers/javascript-minifier/api/raw \
+            | (! grep -q '"errors"')
   
   build:
     runs-on: ubuntu-latest
